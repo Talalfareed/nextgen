@@ -187,6 +187,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'Our Mission', href: '#mission' },
   { label: 'Schedule', href: '#schedule' },
   { label: 'FAQ', href: '#faq' },
+  { label: 'Contact', href: '/contact' },
 ];
 
 export const FAQ_CATEGORIES: FaqCategory[] = [

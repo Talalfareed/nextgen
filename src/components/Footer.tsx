@@ -1,6 +1,10 @@
 import { ACADEMY_BRAND, NAV_ITEMS } from '../utils/academyData';
 
-export function Footer() {
+interface FooterProps {
+  onNavigate: (href: string) => void;
+}
+
+export function Footer({ onNavigate }: FooterProps) {
   return (
     <footer className="bg-[#FFFFFF] text-[#15131C] border-t border-[#15131C]/12 pt-14 pb-10">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
@@ -8,7 +12,11 @@ export function Footer() {
           {/* Brand Summary */}
           <div className="md:col-span-5">
             <a
-              href="#top"
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('#top');
+              }}
               className="inline-flex items-center gap-3 font-display text-2xl font-extrabold uppercase tracking-[0.04em] text-[#15131C]"
             >
               <span className="w-10 h-10 rounded-full overflow-hidden ring-2 ring-[#E5B240] bg-[#15131C] shrink-0">
@@ -39,6 +47,10 @@ export function Footer() {
                 <li key={item.href}>
                   <a
                     href={item.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(item.href);
+                    }}
                     className="text-[#15131C]/80 hover:text-[#5B2FA6] transition-colors font-medium"
                   >
                     {item.label}

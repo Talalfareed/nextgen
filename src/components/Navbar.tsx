@@ -3,7 +3,12 @@ import { motion, useScroll, useSpring } from 'motion/react';
 import { Menu, X } from 'lucide-react';
 import { ACADEMY_BRAND, NAV_ITEMS } from '../utils/academyData';
 
-export function Navbar() {
+interface NavbarProps {
+  currentPath: string;
+  onNavigate: (href: string) => void;
+}
+
+export function Navbar({ currentPath, onNavigate }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, {
@@ -12,8 +17,9 @@ export function Navbar() {
     restDelta: 0.001,
   });
 
-  const handleLinkClick = () => {
+  const handleLinkClick = (href: string) => {
     setMobileOpen(false);
+    onNavigate(href);
   };
 
   return (
@@ -23,7 +29,11 @@ export function Navbar() {
           <div className="flex items-center justify-between gap-6 px-4 sm:px-7 h-14 sm:h-16">
             {/* Zone 1: Official NextGen Crest Medallion + Single-Line Wordmark */}
             <a
-              href="#top"
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                handleLinkClick('#top');
+              }}
               className="inline-flex items-center gap-3 text-[#15131C] font-display text-xl sm:text-2xl font-extrabold tracking-[0.04em] uppercase whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5B2FA6]"
             >
               <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden ring-2 ring-[#E5B240] bg-[#15131C] shrink-0 shadow-sm">
@@ -42,15 +52,27 @@ export function Navbar() {
 
             {/* Zone 2: Concise single-line text links */}
             <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-6 lg:gap-8">
-              {NAV_ITEMS.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className="relative text-sm font-semibold text-[#15131C]/78 hover:text-[#5B2FA6] transition-colors duration-150 whitespace-nowrap shrink-0 py-1 after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-0 after:bg-[#5B2FA6] after:transition-all after:duration-200 hover:after:w-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5B2FA6]"
-                >
-                  {item.label}
-                </a>
-              ))}
+              {NAV_ITEMS.map((item) => {
+                const isActive = item.href === '/contact' && currentPath === '/contact';
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    aria-current={isActive ? 'page' : undefined}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleLinkClick(item.href);
+                    }}
+                    className={`relative text-sm font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 py-1 after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-[#5B2FA6] after:transition-all after:duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5B2FA6] ${
+                      isActive
+                        ? 'text-[#5B2FA6] after:w-full'
+                        : 'text-[#15131C]/78 hover:text-[#5B2FA6] after:w-0 hover:after:w-full'
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
             </nav>
 
             {/* Zone 3: Primary Championship Gold Reservation & Info Form Link + mobile toggle */}
@@ -96,8 +118,15 @@ export function Navbar() {
               <a
                 key={item.href}
                 href={item.href}
-                onClick={handleLinkClick}
-                className="px-3 py-3 text-base font-semibold text-[#15131C]/90 hover:text-[#5B2FA6] border-b border-[#15131C]/8 last:border-b-0 transition-colors"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleLinkClick(item.href);
+                }}
+                className={`px-3 py-3 text-base font-semibold border-b border-[#15131C]/8 last:border-b-0 transition-colors ${
+                  item.href === '/contact' && currentPath === '/contact'
+                    ? 'text-[#5B2FA6]'
+                    : 'text-[#15131C]/90 hover:text-[#5B2FA6]'
+                }`}
               >
                 {item.label}
               </a>
